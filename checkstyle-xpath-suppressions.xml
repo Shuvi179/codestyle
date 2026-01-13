@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  ~ Unpublished Work. Copyright 2009-2022 Transverse, LLC. All Rights Reserved.
+  ~ This software contains confidential and trade secret information of:
+  ~ Transverse, LLC.
+  ~ 600 Congress Ave.
+  ~ Suite 2800
+  ~ Austin, TX 78701
+  ~ USA
+  ~ Use, duplication or disclosure of this software is prohibited
+  ~ without prior written permission of Transverse, LLC.
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+<!DOCTYPE suppressions PUBLIC
+        "-//Checkstyle//DTD SuppressionXpathFilter Experimental Configuration 1.2//EN"
+        "https://checkstyle.org/dtds/suppressions_1_2_xpath_experimental.dtd">
+
+<!-- See http://checkstyle.sourceforge.net/config_filters.html -->
+<!-- Suppression Filters -->
+<suppressions>
+    <!--Suppress style checks for generated code stored in target directories-->
+    <suppress files="[/\\]target[/\\]" checks=".*"/>
+
+    <!--
+        Class YourClass overrides method _findTypeResolver of class
+        JacksonAnnotationIntrospector which contains forbidden symbols
+    -->
+    <!--    <suppress checks="MethodName" files="YourClass.java"/>-->
+
+    <!-- These ones are not utility classes -->
+    <suppress-xpath checks="HideUtilityClassConstructor" query="//CLASS_DEF[.//ANNOTATION/IDENT[@text='SpringBootApplication']]"/>
+    <suppress-xpath checks="HideUtilityClassConstructor" query="//CLASS_DEF[.//ANNOTATION/IDENT[@text='Configuration']]"/>
+    <suppress-xpath checks="HideUtilityClassConstructor" query="//CLASS_DEF[.//ANNOTATION/IDENT[@text='ConfigurationProperties']]"/>
+    <suppress-xpath checks="HideUtilityClassConstructor" query="//CLASS_DEF[.//ANNOTATION/IDENT[@text='UtilityClass']]"/>
+    <suppress-xpath checks="HideUtilityClassConstructor" query="//CLASS_DEF[.//ANNOTATION/IDENT[@text='Getter']]"/>
+    <suppress-xpath checks="HideUtilityClassConstructor" query="//CLASS_DEF[.//ANNOTATION/IDENT[@text='Setter']]"/>
+
+    <!-- These ones are pojo with proper visibility modifiers -->
+    <suppress-xpath checks="VisibilityModifier" query="//*[MODIFIERS//*[@text='Value']]/descendant-or-self::node()"/>
+
+    <!-- These ones can not be final classes -->
+    <!--    <suppress checks="FinalClass" files="YourClass.java"/>-->
+
+    <!-- Method Length check skipped for initial checkstyle setup -->
+    <!--    <suppress checks="MethodLength" files="YourClass.java"/>-->
+
+    <!-- Parameter Number check skipped -->
+    <!--    <suppress checks="ParameterNumber" files="YourClass.java"/>-->
+</suppressions>
